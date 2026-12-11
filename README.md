@@ -6,7 +6,7 @@
 
 > **📣 OpenAI API key support is on hold.** This plugin uses Codex OAuth with a ChatGPT subscription. If you need API key support, please share your use case in [#120](https://github.com/yuji-hatakeyama/opencode-gpt-imagegen/issues/120).
 
-<p align="center"><img src="./ogp.png" alt="opencode-gpt-imagegen × gpt-image-2" /></p>
+<p align="center"><img src="./ogp.png" alt="opencode-gpt-imagegen" /></p>
 
 > Generate images in [OpenCode](https://opencode.ai) through the Codex image backend with your **ChatGPT subscription**.
 
