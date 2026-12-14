@@ -1,7 +1,7 @@
 {
   "name": "opencode-gpt-imagegen",
   "version": "1.2.6",
-  "description": "OpenCode plugin for GPT Image 2 generation through your ChatGPT subscription, with reference images and safe PNG output.",
+  "description": "Generate images in OpenCode through the Codex image backend with your ChatGPT subscription.",
   "type": "module",
   "main": "./dist/index.js",
   "exports": {
@@ -30,7 +30,6 @@
     "opencode-plugin",
     "opencode-ai",
     "openai",
-    "gpt-image-2",
     "gpt-image",
     "image-generation",
     "image-editing",
