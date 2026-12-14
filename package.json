@@ -1,6 +1,6 @@
 {
   "name": "opencode-gpt-imagegen",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "description": "Generate images in OpenCode through the Codex image backend with your ChatGPT subscription.",
   "type": "module",
   "main": "./dist/index.js",
