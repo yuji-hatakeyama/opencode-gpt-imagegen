@@ -61,7 +61,7 @@
     "@opencode-ai/plugin": "^1.19.6",
     "@opencode/plugin": "^2.5.1",
     "@tsconfig/node22": "^22.0.8",
-    "@types/bun": "^1.4.5",
+    "@types/bun": "^1.5.0",
     "typescript": "^7.0.2"
   },
   "dependencies": {
