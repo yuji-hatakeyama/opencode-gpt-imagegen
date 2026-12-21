@@ -83,14 +83,20 @@ export async function saveGeneratedImage(
   base64: string,
   details?: ImageGenerationDetails,
 ): Promise<SaveResult> {
+  const png = Buffer.from(base64, "base64")
+  // Check the PNG signature and the complete first chunk before trusting the dimensions or creating a file.
+  if (png.length < 33 || !png.subarray(0, 16).equals(Buffer.from("89504e470d0a1a0a0000000d49484452", "hex"))) {
+    throw new Error("Expected a PNG with a complete IHDR header")
+  }
+  const size = readPngSize(png)
+  if (!size.width || !size.height) throw new Error("Invalid PNG dimensions")
   const requestedPath = path.isAbsolute(out) ? out : path.resolve(ctxDir, out)
   await ensureDir(path.dirname(requestedPath))
   const savedPath = await pickNonOverwritePath(requestedPath)
-  const png = Buffer.from(base64, "base64")
   await fs.writeFile(savedPath, png)
   return {
     savedPath,
     versioned: savedPath !== requestedPath,
-    message: buildSavedMessage(savedPath, requestedPath, readPngSize(png), details),
+    message: buildSavedMessage(savedPath, requestedPath, size, details),
   }
 }

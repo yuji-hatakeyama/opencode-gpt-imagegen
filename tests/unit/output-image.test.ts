@@ -117,6 +117,15 @@ describe("buildSavedMessage", () => {
 describe("saveGeneratedImage", () => {
   useTempDirectory()
 
+  test("rejects a truncated header, non-PNG bytes and zero dimensions before touching the output", async () => {
+    const zeroWidth = Buffer.from(PNG_BUFFER)
+    zeroWidth.writeUInt32BE(0, 16)
+    for (const bytes of [PNG_BUFFER.subarray(0, 3), PNG_BUFFER.subarray(0, 32), Buffer.alloc(35, 65), zeroWidth]) {
+      await expect(saveGeneratedImage("image.png", dir, bytes.toString("base64"))).rejects.toThrow(/PNG/)
+      expect(existsSync(path.join(dir, "image.png"))).toBe(false)
+    }
+  })
+
   test("writes the decoded image to the requested path", async () => {
     const out = "image.png"
     const result = await saveGeneratedImage(out, dir, PNG_BASE64)
