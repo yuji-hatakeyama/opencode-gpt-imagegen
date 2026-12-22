@@ -62,7 +62,7 @@
     "@opencode/plugin": "^2.5.1",
     "@tsconfig/node22": "^22.0.8",
     "@types/bun": "^1.5.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "file-type": "^22.4.0",
