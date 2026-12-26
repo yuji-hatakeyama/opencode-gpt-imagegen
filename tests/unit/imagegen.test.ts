@@ -189,6 +189,19 @@ describe("createImagegenTool", () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
+  test.each(["", "   ", "\t"])("rejects a blank output path %j before generating", async (out) => {
+    const fetchMock = mock(async () => {
+      throw new Error("Unexpected generation request")
+    })
+    globalThis.fetch = fetchMock as unknown as typeof fetch
+    const imagegen = createImagegenTool(undefined, loadAuth)
+
+    await expect(imagegen.execute({ prompt: "cat", size: "1254x1254", out }, dir)).rejects.toThrow(
+      "Output path cannot be blank",
+    )
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
   test("rejects a missing prompt without calling the backend", async () => {
     const fetchMock = mock()
     globalThis.fetch = fetchMock as unknown as typeof fetch
