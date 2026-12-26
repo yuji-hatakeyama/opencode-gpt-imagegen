@@ -10,6 +10,7 @@ const argsShape = {
   prompt: z.string().describe("Description of the image to generate."),
   out: z
     .string()
+    .refine((value) => value.trim().length > 0, "Output path cannot be blank")
     .describe("Output file path, relative to the project directory unless absolute. The plugin writes a PNG."),
   size: z
     .enum(Object.keys(IMAGE_SIZES) as [ImageSize, ...ImageSize[]], {
