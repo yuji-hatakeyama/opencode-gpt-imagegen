@@ -43,7 +43,8 @@ describe("createImagegenTool", () => {
         prompt: { type: "string", description: "Description of the image to generate." },
         out: {
           type: "string",
-          description: expect.stringContaining("relative to the project directory unless absolute"),
+          pattern: "\\.(png|PNG)$",
+          description: expect.stringMatching(/relative to the project directory unless absolute.*\.png or \.PNG/),
         },
         size: {
           type: "string",
@@ -187,6 +188,31 @@ describe("createImagegenTool", () => {
 
     await expect(act).rejects.toThrow('✖ Invalid option: expected one of "opaque"|"transparent"\n  → at background')
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  test.each(["", "   ", "\t", ".", "assets/", "cat", "cat.jpg", "cat.gif", "cat.webp", "cat.png.jpg"])(
+    "rejects output path %j without calling the backend",
+    async (out) => {
+      const fetchMock = mock()
+      globalThis.fetch = fetchMock as unknown as typeof fetch
+      const imagegen = createImagegenTool(undefined, loadAuth)
+
+      await expect(imagegen.execute({ prompt: "cat", size: "1254x1254", out }, dir)).rejects.toThrow(
+        "Output path must end with .png, for example images/cat.png",
+      )
+      expect(fetchMock).not.toHaveBeenCalled()
+    },
+  )
+
+  test("preserves an uppercase .PNG extension when saving", async () => {
+    globalThis.fetch = mock(async () => imagesResponse(PNG_BASE64)) as unknown as typeof fetch
+    const imagegen = createImagegenTool(undefined, loadAuth)
+    const out = "cat.PNG"
+
+    const result = await imagegen.execute({ prompt: "cat", size: "1254x1254", out }, dir)
+
+    expect(result.savedPath).toBe(path.join(dir, out))
+    expect(await readFile(result.savedPath)).toEqual(PNG_BUFFER)
   })
 
   test("rejects a missing prompt without calling the backend", async () => {

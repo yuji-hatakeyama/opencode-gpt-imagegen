@@ -10,7 +10,8 @@ const argsShape = {
   prompt: z.string().describe("Description of the image to generate."),
   out: z
     .string()
-    .describe("Output file path, relative to the project directory unless absolute. The plugin writes a PNG."),
+    .regex(/\.(png|PNG)$/, "Output path must end with .png, for example images/cat.png")
+    .describe("Output file path, relative to the project directory unless absolute. Must end with .png or .PNG."),
   size: z
     .enum(Object.keys(IMAGE_SIZES) as [ImageSize, ...ImageSize[]], {
       error: (issue) =>
